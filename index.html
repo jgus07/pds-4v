@@ -88,24 +88,20 @@
             var titulo = document.getElementById('tituloTarefa').value.trim();
             if (titulo === '') return;
 
-            // Remove mensagem vazia se existir
             if (colAfazer.querySelector('.text-muted')) {
                 colAfazer.innerHTML = '';
             }
 
-            // Cria card da tarefa
             var card = document.createElement('div');
             card.className = 'card mb-2';
             card.innerHTML = '<div class="card-body py-2 px-3">' + titulo + '</div>';
 
             colAfazer.appendChild(card);
 
-            // Limpa formulário e fecha colapso
             form.reset();
             collapse.hide();
         });
     })();
     </script>
-
 </body>
 </html>
