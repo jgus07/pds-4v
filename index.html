@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gerenciamento de Tarefas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fs-4 fw-bold text-primary" href="#">
+                <i class="bi bi-check2-square me-2"></i> Sistema de Gerenciamento de Tarefas
+            </a>
+            <div class="d-flex">
+                <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleForm" aria-expanded="false" aria-controls="collapsibleForm">
+                    + Nova Tarefa
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        
+        <div class="collapse" id="collapsibleForm">
+            <div class="card card-body mb-4 shadow-sm">
+                <form id="formTarefa" class="row g-3">
+                    <div class="col-12">
+                        <label for="tituloTarefa" class="form-label fw-bold">Título da tarefa</label>
+                        <input type="text" class="form-control" id="tituloTarefa" placeholder="Digite o título" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Adicionar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#collapsibleForm">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div> <div class="row g-3">
+            
+            <div class="col-md-4">
+                <div class="card bg-light p-3 border-0 rounded-3 shadow-sm">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-circle text-primary fs-5 me-2"></i>
+                        <h5 class="mb-0 fw-bold text-secondary">A fazer</h5>
+                    </div>
+                    <div id="colAfazer" class="d-flex flex-column gap-2">
+                        <p class="text-muted mb-0 small text-center py-2">Nenhuma tarefa ainda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-light p-3 border-0 rounded-3 shadow-sm">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-hourglass-split text-warning fs-5 me-2"></i>
+                        <h5 class="mb-0 fw-bold text-secondary">Em progresso</h5>
+                    </div>
+                    <div id="colEmProgresso" class="d-flex flex-column gap-2">
+                        <p class="text-muted mb-0 small text-center py-2">Nenhuma tarefa ainda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-light p-3 border-0 rounded-3 shadow-sm">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-check-circle-fill text-success fs-5 me-2"></i>
+                        <h5 class="mb-0 fw-bold text-secondary">Concluído</h5>
+                    </div>
+                    <div id="colConcluido" class="d-flex flex-column gap-2">
+                        <p class="text-muted mb-0 small text-center py-2">Nenhuma tarefa ainda.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div> </div> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+    (function() {
+        var form = document.getElementById('formTarefa');
+        var colAfazer = document.getElementById('colAfazer');
+        var collapseEl = document.getElementById('collapsibleForm');
+        var collapse = new bootstrap.Collapse(collapseEl, { toggle: false });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var titulo = document.getElementById('tituloTarefa').value.trim();
+            if (titulo === '') return;
+
+            // Remove mensagem vazia se existir
+            if (colAfazer.querySelector('.text-muted')) {
+                colAfazer.innerHTML = '';
+            }
+
+            // Cria card da tarefa
+            var card = document.createElement('div');
+            card.className = 'card mb-2';
+            card.innerHTML = '<div class="card-body py-2 px-3">' + titulo + '</div>';
+
+            colAfazer.appendChild(card);
+
+            // Limpa formulário e fecha colapso
+            form.reset();
+            collapse.hide();
+        });
+    })();
+    </script>
+
+</body>
+</html>
